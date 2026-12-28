@@ -19,7 +19,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 
 <style>
 #head{position:absolute;top:calc(var(--t) + 6px);left:20px;right:70px;pointer-events:none}#head p{text-shadow:0 0 8px #0a0407;margin:6px 0 0;color:var(--dim);max-width:34ch}
-#snd{position:absolute;top:var(--t);right:12px;z-index:9}#snd svg{width:26px;display:block;margin:auto}#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=true] .x{display:none}
+#snd{display:none;position:absolute;top:var(--t);right:12px;z-index:9}#snd svg{width:26px;display:block;margin:auto}#snd[aria-pressed=false] .w{display:none}#snd[aria-pressed=true] .x{display:none}
 #foot{position:absolute;left:0;right:0;bottom:0;padding:0 16px max(14px,env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:center;pointer-events:none}#foot>*{pointer-events:auto}
 #code{margin:0;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#d6829a;height:4.5em;width:min(100%,430px);white-space:pre;overflow:hidden;pointer-events:none}
 .f{position:absolute;left:0;top:0;width:92px;height:128px;padding:0;margin:-64px 0 0 -46px;will-change:transform;filter:none}.f svg{width:100%;height:100%;display:block}
@@ -72,7 +72,7 @@ body:has(#jump) #say{bottom:62px}body:has(#mail.open) #jump{display:none}#jump{p
 <div id="mail"><button id="env" aria-label="Сломать печать и открыть письмо"><svg viewBox="0 0 330 220"><path d="M0 0H330V220H0Z" fill="#1c0c13"/><path d="M0 220 128 100H202L330 220Z" fill="#26111a"/><path d="M0 0V220L132 104ZM330 0V220L198 104Z" fill="#211018"/><path d="M0 0H330L178 124Q165 134 152 124Z" fill="#331722"/><path d="M0 0 152 124Q165 134 178 124L330 0" fill="none" stroke="#6d2b40"/><path d="M165 74c17-4 25 7 34 14 9 9 7 20 6 31-3 13-13 19-24 25-12 5-22 3-32-2-13-5-19-15-22-26-1-14 5-24 14-32 7-7 14-9 24-10Z" fill="#a90f33"/><circle cx="166" cy="110" r="25" fill="#c21a42"/><path d="M144 98a25 25 0 0 1 40-6" fill="none" stroke="#ff7d97" stroke-width="2"/><path d="M166 125c-15-10-17-24-8-26 4 0 7 3 8 6 1-3 4-6 8-6 9 2 7 16-8 26ZM166 92v-7m-4 3h8" fill="none" stroke="#5c0419" stroke-width="2.500"/></svg></button><div id="paper"></div><div id="bye"><button>Закрыть письмо</button><button>Выйти</button></div></div>
 
 <button id="key" aria-label="Дальше"></button><div id="flash"></div><button id="back" class="hud" aria-label="Вернуться в зал"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5 7 12l7 7"/></svg>В зал</button><div id="cnt" class="hud" aria-live="polite"><svg viewBox="0 0 30 30"><path d="M15 26C1 16 4 5 10 5c3 0 4 2 5 4 1-2 2-4 5-4 6 0 9 11-5 21Z" fill="#ff2d55"/></svg><span></span></div><div id="say"></div><div id="note" role="status"></div><div id="fin"><h2></h2><p></p><div id="cup"></div><button>Вернуться в зал</button></div><svg width="0" height="0" style="position:absolute"><clipPath id="ar" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C.02 .2 .24 .06 .5 0 .76 .06 .98 .2 1 .42V1Z"/></clipPath></svg><div id="cards"><div></div><p>Выбери три карты</p><button>Закрыть</button></div><div id="mirror"><h2></h2><canvas></canvas><p>Сотри иней пальцем</p><button>Закрыть</button></div><div id="bar"><svg class="dd" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><h2 id="bt"></h2><div id="cd"><span><b></b>дни</span><span><b></b>часы</span><span><b></b>минуты</span><span><b></b>секунды</span></div><button id="bo">Войти</button><button id="bb">Вернуться к цветку</button></div></div><div id="load"><span>Зажигаем свечи</span><i><b></b></i></div>
-<div id="yt"><div id="ytp"></div></div>
+<div id="yt" hidden><div id="ytp"></div></div>
 <div id="foot"><pre id="code" aria-hidden="true"></pre></div>
 
 <style>
@@ -93,7 +93,7 @@ body:has(#jump) #say{bottom:62px}body:has(#mail.open) #jump{display:none}#jump{p
 <script>
 /* ===== ВСЁ, ЧТО МЕНЯЕТСЯ ===== */
 const GIFT={
- song:{ids:['VFlVlpK5fSQ','hbe3CQamF8k','HLrqNhgdiC0'],start:0,end:0}, /* по очереди: если YouTube не пускает первое видео, берётся следующее */
+ song:{ids:[],start:0,end:0}, /* без звука: песня играет в самом Телеграме */
  code:'1012',
  check:false, /* true: версия для проверки, без таймеров и с меню сцен */
  part:true, /* true: зала в этой версии ещё нет, в полночь страница обновится */
@@ -308,7 +308,7 @@ const hz=n=>440*2**((n-69)/12),CH=[[50,57,65],[46,53,62],[53,60,69],[49,57,64]],
 let yp,yok=false,yi=0;const S0=GIFT.song,span=()=>{const d=yp.getDuration()||240,a=S0.start||0;return[a,S0.end||d-.6]};
 if(S0.ids.length){window.onYouTubeIframeAPIReady=()=>{yp=new YT.Player('ytp',{videoId:S0.ids[0],playerVars:{playsinline:1,rel:0},events:{onReady:()=>{yok=true},onError:e=>{$('yt').title='код '+e.data+', видео '+(yi+1);if(++yi<S0.ids.length){const on=$('snd').getAttribute('aria-pressed')=='true';on?yp.loadVideoById(S0.ids[yi]):yp.cueVideoById(S0.ids[yi]);return}yok=false;document.body.classList.remove('song');if($('snd').getAttribute('aria-pressed')=='true')music(true)}}})};const k=document.createElement('script');k.src='https://www.youtube.com/iframe_api';k.onerror=()=>k.remove();document.head.append(k)}
 setInterval(()=>{if(yok&&$('snd').getAttribute('aria-pressed')=='true'){const[a,b]=span(),t=yp.getCurrentTime();if(t<a-1||t>=b)yp.seekTo(a,true)}},500);
-const music=on=>{if(yok){$('snd').setAttribute('aria-pressed',on);document.body.classList.add('song');clearInterval(mt);ac?.suspend();if(on)yp.playVideo();else yp.pauseVideo();return}
+const music=on=>{if(!GIFT.song.ids.length)return;if(yok){$('snd').setAttribute('aria-pressed',on);document.body.classList.add('song');clearInterval(mt);ac?.suspend();if(on)yp.playVideo();else yp.pauseVideo();return}
  $('snd').setAttribute('aria-pressed',on);clearInterval(mt);if(!on){ac?.suspend();return}
  try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();ac.out=ac.createGain();ac.out.gain.value=.5;const d=ac.createDelay(1),f=ac.createGain();d.delayTime.value=.42;f.gain.value=.36;ac.out.connect(ac.destination);ac.out.connect(d);d.connect(f).connect(d);f.connect(ac.destination)}ac.resume()}catch{return}
  let nx=ac.currentTime+.15;mt=setInterval(()=>{if(nx<ac.currentTime)nx=ac.currentTime+.05;while(nx<ac.currentTime+.4){const c=CH[(step>>3)%4];bell(hz(c[[0,1,2,1][step%4]]),nx,.13,1.9);if(step%8==0)c.forEach(n=>pad(hz(n),nx,2.48));if(step%4==0){thump(nx,.5);thump(nx+.24,.3)}const q=ML[step%32];if(q&&(step>>5)%3!=0)bell(hz(q),nx,.2,2.6);step++;nx+=.31}},120)};
