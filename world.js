@@ -278,7 +278,7 @@ const garden=dt=>{const W3=[1.05,.46,.18];let all=1;LN.forEach(l=>{l.a+=((l.on?1
  LN.forEach((l,i)=>{flame(add(l.p,[0,-.005,0]),l.a,.055,i);if(!l.on)spark(add(l.p,[.04,.05,.12]),i*1.21,.13)});bats.slice(0,2).forEach(b=>bat(b,dt));if(gop>.5){spr(0,1.1,-2.4,.95,1,.4,.35,.35*gop*(.8+.2*S(t*2)),0);spark([0,1.25,-1.8],.4,.2)}
  for(let i=0;i<150;i++){const d=dust[i],y=((d[1]-t*(.17+d[4]*9))%4.4+4.4)%4.4;spr(d[0]+S(t*.5+d[3])*.25,y,d[2],.008+d[4]*.85,1,.94,.97,.85,1)}sprites()};
 const stars=dt=>{const done=stn>ST.length;if(done)std=mn(1,std+dt*.6);lights([[[0,1.7,.6],[.10+std*.75,.05+std*.14,.07+std*.2]],[[0,.6,-2.6],[.5,.22,.42]]],{kd:[-.4,.7,-.35],kc:[.34,.28,.46],am:[.10,.06,.12],ag:[.04,.02,.035],rm:[.95,.6,.95]});
- gl.uniform1i(um.Mode,4);dome(0,14,5.2,0,.2);gl.uniform1i(um.Mode,0);drw(M.hill,tr(0,-.52,0));drw(M.dance,tr(-.12,-.52,.05,.46,S(t*.4)*.12+.15,0),[.03,t*1.6]);
+ gl.uniform1i(um.Mode,4);dome(0,14,5.2,0,.2);gl.uniform1i(um.Mode,0);drw(M.hill,tr(0,-.52,0));drw(M.dance,tr(-.52,-.56,.05,.46,S(t*.4)*.12+.15,0),[.03,t*1.6]);
  const glow=std;for(let i=0;i<ST.length;i++){const lit=i<stn,nx=i==stn%ST.length&&!done&&stn<=ST.length&&(stn<ST.length||1),p=ST[i],tw=.8+.2*S(t*2.3+i*2);spr(...p,(lit?.13:.085)*tw+(nx?.05*(1+S(t*4)):0),1,lit?.62:.9,lit?.68:.95,1,4,t*.12+i);spr(...p,lit?.2:nx?.26+.07*S(t*4):.09,1,lit?.18:.6,lit?.32:.68,lit?.7:nx?.75:.3,0)}
  for(let i=0;i<mn(stn-1,ST.length);i++){const a=ST[i],b=ST[(i+1)%ST.length];for(let k=0;k<16;k++){const q=mix(a,b,(k+.5)/16);spr(...q,.026,1,.42,.52,.75+.25*S(t*3-k*.6-i),0)}}
  if(done){spr(0,1.62,-1.02,.95*(.85+.15*std)*(1+.025*S(t*2.4)),.8,.03,.13,.5*std,3);spark([.1,1.75,-.9],.3,.2)}
